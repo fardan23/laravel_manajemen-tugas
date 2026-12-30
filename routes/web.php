@@ -10,15 +10,18 @@ Route::get('/', function () {
     return view('welcome');
 })->name('welcome');
 
-// dashboard
-Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
-
 // login
 Route::get('login', [AuthController::class, 'login'])->name('login');
+Route::post('login', [AuthController::class, 'loginProses'])->name('loginProses');
 
-// user
-Route::get('user', [UserController::class, 'index'])->name('user');
+Route::middleware('checkLogin')->group(function(){
+    // dashboard
+    Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    // user
+    Route::get('user', [UserController::class, 'index'])->name('user');
+    // tugas
+    Route::get('tugas', [TugasController::class, 'index'])->name('tugas');
+});
 
-// tugas
-Route::get('tugas', [TugasController::class, 'index'])->name('tugas');
-
+//logout
+Route::get('logout', [AuthController::class, 'logout'])->name('logout');

@@ -8,7 +8,7 @@
     <div class="card">
         <div class="card-header d-flex flex-wrap justify-content-center justify-content-between">
             <div class="mb-1 mr-1">
-                <a href="#" class="btn btn-sm btn-primary">
+                <a href="{{ route('userCreate') }}" class="btn btn-sm btn-primary">
                     <i class="fas fa-plus mr-2"></i>Tambah Data
                 </a>
             </div>
@@ -38,25 +38,47 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="text-center">1</td>
-                            <td>Tiger Nixon</td>
-                            <td>System Architect</td>
-                            <td class="text-center">
-                                <span class="badge badge-dark badge-pill">Admin</span>
-                            </td>
-                            <td class="text-center">
-                                <span class="badge badge-danger badge-pill">Belum Ditugaskan</span>
-                            </td>
-                            <td class="text-center">
-                                <a href="#" class="btn btn-warning btn-sm text-dark mb-1">
-                                    <i class="fas fa-edit"></i>
-                                </a>
-                                <a href="#" class="btn btn-danger btn-sm mb-1">
-                                    <i class="fas fa-trash"></i>
-                                </a>
-                            </td>
-                        </tr>
+                        @foreach ($user as $item)
+                            <tr>
+                                <td class="text-center">{{ $loop->iteration }}</td>
+                                <td>{{ $item->nama }}</td>
+                                <td>
+                                    <span class="badge badge-primary">
+                                        {{ $item->email }}
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    @if ($item->jabatan == 'Admin')
+                                        <span class="badge badge-dark">
+                                            {{ $item->jabatan }}
+                                        </span>
+                                    @else
+                                        <span class="badge badge-info">
+                                            {{ $item->jabatan }}
+                                        </span>
+                                    @endif
+                                </td>
+                                <td>
+                                    @if ($item->is_tugas == false)
+                                        <span class="badge badge-danger">
+                                            Belum ditugaskan
+                                        </span>
+                                    @else
+                                        <span class="badge badge-success">
+                                            Sudah ditugaskan
+                                        </span>
+                                    @endif
+                                </td>
+                                <td class="text-center">
+                                    <a href="#" class="btn btn-sm btn-warning text-dark mb-1">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a href="#" class="btn btn-sm btn-danger mb-1">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        @endforeach
                     </tbody>
                 </table>
             </div>

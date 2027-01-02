@@ -70,12 +70,13 @@
                                     @endif
                                 </td>
                                 <td class="text-center">
-                                    <a href="#" class="btn btn-sm btn-warning text-dark mb-1">
+                                    <a href="{{ route('userEdit', $item->id) }}" class="btn btn-sm btn-warning text-dark mb-1">
                                         <i class="fas fa-edit"></i>
                                     </a>
-                                    <a href="#" class="btn btn-sm btn-danger mb-1">
+                                    <button class="btn btn-sm btn-danger mb-1" data-toggle="modal" data-target="#exampleModal{{ $item->id }}">
                                         <i class="fas fa-trash"></i>
-                                    </a>
+                                    </button>
+                                    @include('admin/user/modal')
                                 </td>
                             </tr>
                         @endforeach

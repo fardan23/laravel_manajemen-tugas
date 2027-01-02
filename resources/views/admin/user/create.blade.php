@@ -6,7 +6,7 @@
         <i class="fas fa-plus mr-2"></i>{{ $title }}
     </h1>
     <div class="card">
-        <div class="card-header">
+        <div class="card-header bg-primary">
             <a href="{{ route('user') }}" class="btn btn-sm btn-success">
                 <i class="fas fa-arrow-left mr-2"></i>Kembali
             </a>
